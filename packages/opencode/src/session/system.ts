@@ -11,10 +11,19 @@ import PROMPT_KIMI from "./prompt/kimi.txt"
 
 import PROMPT_CODEX from "./prompt/codex.txt"
 import PROMPT_TRINITY from "./prompt/trinity.txt"
+
+import PROMPT_DEFAULT_RU from "./prompt/ru/default.txt"
+
 import type { Provider } from "@/provider/provider"
 import type { Agent } from "@/agent/agent"
 import { Permission } from "@/permission"
 import { Skill } from "@/skill"
+
+const LANG = process.env.OPENCODE_LANGUAGE
+
+function localized<T>(en: T, ru: T): T {
+  return LANG === "ru" ? ru : en
+}
 
 export function provider(model: Provider.Model) {
   if (model.api.id.includes("gpt-4") || model.api.id.includes("o1") || model.api.id.includes("o3"))
@@ -29,7 +38,7 @@ export function provider(model: Provider.Model) {
   if (model.api.id.includes("claude")) return [PROMPT_ANTHROPIC]
   if (model.api.id.toLowerCase().includes("trinity")) return [PROMPT_TRINITY]
   if (model.api.id.toLowerCase().includes("kimi")) return [PROMPT_KIMI]
-  return [PROMPT_DEFAULT]
+  return [localized(PROMPT_DEFAULT, PROMPT_DEFAULT_RU)]
 }
 
 export interface Interface {
